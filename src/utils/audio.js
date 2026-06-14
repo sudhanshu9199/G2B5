@@ -5,13 +5,39 @@ let audioCtx = null;
 let isMuted = false;
 
 function getAudioContext() {
+  if (typeof window === 'undefined') return null;
   if (!audioCtx) {
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   }
   if (audioCtx.state === 'suspended') {
-    audioCtx.resume();
+    audioCtx.resume().catch((err) => console.log('AudioContext resume failed:', err));
   }
   return audioCtx;
+}
+
+// Global click/touch event listener to guarantee AudioContext is resumed by user action.
+// This is critical for Chrome/Edge/Safari to allow asynchronous sound play in loops.
+if (typeof window !== 'undefined') {
+  const resumeAudioOnGesture = () => {
+    try {
+      const ctx = getAudioContext();
+      if (ctx && ctx.state === 'suspended') {
+        ctx.resume().then(() => {
+          console.log('AudioContext resumed successfully via gesture!');
+          // Remove listener once running
+          window.removeEventListener('click', resumeAudioOnGesture);
+          window.removeEventListener('touchstart', resumeAudioOnGesture);
+        });
+      } else if (ctx && ctx.state === 'running') {
+        window.removeEventListener('click', resumeAudioOnGesture);
+        window.removeEventListener('touchstart', resumeAudioOnGesture);
+      }
+    } catch (e) {
+      console.warn('AudioContext auto-resume gesture warning:', e);
+    }
+  };
+  window.addEventListener('click', resumeAudioOnGesture);
+  window.addEventListener('touchstart', resumeAudioOnGesture);
 }
 
 export const toggleMute = (muteState) => {

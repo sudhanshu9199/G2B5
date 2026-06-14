@@ -13,61 +13,194 @@ import {
 
 const CREATIVE_ITEMS = {
   redCircle: {
-    icon: '🔴',
     label: 'Red Circle',
     sound: 'pop',
-    render: () => <circle cx="20" cy="20" r="15" fill="hsl(12, 95%, 55%)" stroke="#000" strokeWidth="2" />
+    render: (active) => (
+      <g style={{ 
+        transformOrigin: '20px 20px', 
+        animation: active ? 'squishSquare 0.4s infinite alternate ease-in-out' : 'floatSmall 3s infinite ease-in-out' 
+      }}>
+        <circle cx="20" cy="20" r="15" fill="hsl(12, 95%, 55%)" stroke="#000" strokeWidth="2.5" />
+        <circle cx="15" cy="15" r="4.5" fill="#fff" opacity="0.4" />
+        <path d="M 9 24 A 14 14 0 0 0 31 24" fill="none" stroke="#000" strokeWidth="1" opacity="0.15" />
+      </g>
+    )
   },
   blueCircle: {
-    icon: '🔵',
     label: 'Blue Circle',
     sound: 'pop',
-    render: () => <circle cx="20" cy="20" r="15" fill="hsl(195, 90%, 55%)" stroke="#000" strokeWidth="2" />
+    render: (active) => (
+      <g style={{ 
+        transformOrigin: '20px 20px', 
+        animation: active ? 'squishSquare 0.4s infinite alternate ease-in-out' : 'floatSmall 3s infinite ease-in-out' 
+      }}>
+        <circle cx="20" cy="20" r="15" fill="hsl(195, 90%, 55%)" stroke="#000" strokeWidth="2.5" />
+        <circle cx="15" cy="15" r="4.5" fill="#fff" opacity="0.4" />
+        <path d="M 9 24 A 14 14 0 0 0 31 24" fill="none" stroke="#000" strokeWidth="1" opacity="0.15" />
+      </g>
+    )
   },
   greenSquare: {
-    icon: '🟩',
-    label: 'Green Square',
+    label: 'Jelly Square',
     sound: 'click',
-    render: () => <rect x="6" y="6" width="28" height="28" rx="4" fill="hsl(145, 80%, 50%)" stroke="#000" strokeWidth="2" />
+    render: (active) => (
+      <g style={{ 
+        transformOrigin: '20px 20px', 
+        animation: active ? 'squishSquare 0.3s infinite alternate ease-in-out' : 'squishSquare 2s infinite ease-in-out' 
+      }}>
+        <rect x="5" y="5" width="30" height="30" rx="6" fill="hsl(145, 80%, 50%)" stroke="#000" strokeWidth="2.5" />
+        <rect x="9" y="9" width="6" height="6" rx="1.5" fill="#fff" opacity="0.3" />
+        {/* Smiling Face */}
+        <circle cx="14" cy="18" r="2" fill="#000" />
+        <circle cx="26" cy="18" r="2" fill="#000" />
+        <path d="M 17 24 Q 20 27 23 24" fill="none" stroke="#000" strokeWidth="2" strokeLinecap="round" />
+      </g>
+    )
   },
   yellowTriangle: {
-    icon: '🔺',
-    label: 'Yellow Triangle',
+    label: 'Star Triangle',
     sound: 'click',
-    render: () => <polygon points="20,5 37,35 3,35" fill="hsl(42, 100%, 55%)" stroke="#000" strokeWidth="2" />
+    render: (active) => (
+      <g style={{ 
+        transformOrigin: '20px 20px', 
+        animation: active ? 'floatSmall 0.3s infinite alternate ease-in-out' : 'floatSmall 4s infinite ease-in-out' 
+      }}>
+        <polygon points="20,4 37,34 3,34" fill="hsl(42, 100%, 55%)" stroke="#000" strokeWidth="2.5" />
+        {/* Smiling Face */}
+        <circle cx="15" cy="22" r="2" fill="#000" />
+        <circle cx="25" cy="22" r="2" fill="#000" />
+        <path d="M 17 27 Q 20 29 23 27" fill="none" stroke="#000" strokeWidth="1.5" strokeLinecap="round" />
+      </g>
+    )
   },
   redFlower: {
-    icon: '🌸',
-    label: 'Flower',
+    label: 'Swaying Flower',
     sound: 'sprout',
-    render: () => (
-      <g>
-        <path d="M 20 22 L 20 38" stroke="#4caf50" strokeWidth="3" />
-        <circle cx="20" cy="14" r="5" fill="hsl(12, 95%, 55%)" stroke="#000" strokeWidth="1.5" />
-        <circle cx="20" cy="26" r="5" fill="hsl(12, 95%, 55%)" stroke="#000" strokeWidth="1.5" />
-        <circle cx="14" cy="20" r="5" fill="hsl(12, 95%, 55%)" stroke="#000" strokeWidth="1.5" />
-        <circle cx="26" cy="20" r="5" fill="hsl(12, 95%, 55%)" stroke="#000" strokeWidth="1.5" />
+    render: (active) => (
+      <g style={{ 
+        transformOrigin: '20px 38px', 
+        animation: 'swayFlower 3s infinite ease-in-out' 
+      }}>
+        <path d="M 20 22 L 20 38" stroke="#4caf50" strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M 20 30 Q 12 28 15 24 Q 20 27 20 30" fill="#4caf50" stroke="#000" strokeWidth="1.2" />
+        
+        {/* Petals */}
+        <circle cx="12" cy="20" r="5.5" fill="hsl(335, 95%, 60%)" stroke="#000" strokeWidth="1.5" />
+        <circle cx="28" cy="20" r="5.5" fill="hsl(335, 95%, 60%)" stroke="#000" strokeWidth="1.5" />
+        <circle cx="20" cy="12" r="5.5" fill="hsl(335, 95%, 60%)" stroke="#000" strokeWidth="1.5" />
+        <circle cx="20" cy="28" r="5.5" fill="hsl(335, 95%, 60%)" stroke="#000" strokeWidth="1.5" />
         <circle cx="20" cy="20" r="4.5" fill="hsl(42, 100%, 55%)" stroke="#000" strokeWidth="1.5" />
       </g>
     )
   },
   dog: {
-    icon: '🐶',
-    label: 'Puppy Bark',
+    label: 'Puppy Dog',
     sound: 'bark',
-    render: () => <text x="6" y="28" fontSize="24">🐶</text>
+    render: (active) => (
+      <g style={{ transformOrigin: '20px 20px' }}>
+        {/* Puppy Head base */}
+        <path d="M 8 20 Q 20 12 32 20 Q 34 32 20 34 Q 6 32 8 20" fill="#cc9966" stroke="#000" strokeWidth="2.5" />
+        {/* Floppy ears wiggling */}
+        <g style={{ 
+          transformOrigin: '10px 14px', 
+          animation: active ? 'earWiggle 0.3s infinite alternate ease-in-out' : 'earWiggle 2.5s infinite alternate ease-in-out' 
+        }}>
+          <path d="M 8 16 Q 1 20 4 30 Q 10 30 8 16" fill="#996633" stroke="#000" strokeWidth="1.8" />
+        </g>
+        <g style={{ 
+          transformOrigin: '30px 14px', 
+          animation: active ? 'earWiggle 0.3s infinite alternate-reverse ease-in-out' : 'earWiggle 2.5s infinite alternate-reverse ease-in-out' 
+        }}>
+          <path d="M 32 16 Q 39 20 36 30 Q 30 30 32 16" fill="#996633" stroke="#000" strokeWidth="1.8" />
+        </g>
+        {/* Eyes */}
+        <circle cx="15" cy="21" r="2.5" fill="#000" />
+        <circle cx="25" cy="21" r="2.5" fill="#000" />
+        <circle cx="14" cy="20" r="0.8" fill="#fff" />
+        <circle cx="24" cy="20" r="0.8" fill="#fff" />
+        {/* Snout */}
+        <ellipse cx="20" cy="27" rx="5" ry="3.5" fill="#fff" stroke="#000" strokeWidth="1.5" />
+        <polygon points="18,25 22,25 20,27.5" fill="#000" />
+        {/* Tongue wiggling when active */}
+        <path d="M 18 29 C 18 33 22 33 22 29 Z" fill="#ff4d4d" stroke="#000" strokeWidth="1" 
+          style={{ 
+            transformOrigin: '20px 29px', 
+            animation: active ? 'squishSquare 0.2s infinite alternate' : 'none' 
+          }} 
+        />
+      </g>
+    )
   },
   cat: {
-    icon: '🐱',
-    label: 'Kitty Meow',
+    label: 'Kitty Cat',
     sound: 'meow',
-    render: () => <text x="6" y="28" fontSize="24">🐱</text>
+    render: (active) => (
+      <g style={{ transformOrigin: '20px 20px' }}>
+        {/* Cat Ears */}
+        <g style={{ 
+          transformOrigin: '10px 20px', 
+          animation: active ? 'earWiggle 0.4s infinite alternate ease-in-out' : 'none' 
+        }}>
+          <polygon points="8,20 13,9 17,21" fill="#e65100" stroke="#000" strokeWidth="1.8" />
+        </g>
+        <g style={{ 
+          transformOrigin: '30px 20px', 
+          animation: active ? 'earWiggle 0.4s infinite alternate-reverse ease-in-out' : 'none' 
+        }}>
+          <polygon points="32,20 27,9 23,21" fill="#e65100" stroke="#000" strokeWidth="1.8" />
+        </g>
+        {/* Head */}
+        <path d="M 8 22 Q 20 14 32 22 Q 34 33 20 34 Q 6 33 8 22" fill="#ffa726" stroke="#000" strokeWidth="2.5" />
+        {/* Shiny Green Eyes */}
+        <circle cx="14" cy="23" r="3" fill="#26a69a" stroke="#000" strokeWidth="1.5" />
+        <circle cx="13.5" cy="22" r="0.8" fill="#fff" />
+        <circle cx="26" cy="23" r="3" fill="#26a69a" stroke="#000" strokeWidth="1.5" />
+        <circle cx="25.5" cy="22" r="0.8" fill="#fff" />
+        {/* Nose & Whiskers */}
+        <path d="M 20 26 L 20 28 Q 18 29 18 30 M 20 28 Q 22 29 22 30" fill="none" stroke="#000" strokeWidth="1.5" />
+        <polygon points="19,25 21,25 20,26" fill="#e65100" />
+        
+        {/* Whiskers */}
+        <line x1="6" y1="26" x2="1" y2="25" stroke="#000" strokeWidth="1.2" />
+        <line x1="6" y1="28" x2="0" y2="29" stroke="#000" strokeWidth="1.2" />
+        <line x1="34" y1="26" x2="39" y2="25" stroke="#000" strokeWidth="1.2" />
+        <line x1="34" y1="28" x2="40" y2="29" stroke="#000" strokeWidth="1.2" />
+      </g>
+    )
   },
   frog: {
-    icon: '🐸',
     label: 'Frog Croak',
     sound: 'croak',
-    render: () => <text x="6" y="28" fontSize="24">🐸</text>
+    render: (active) => (
+      <g style={{ transformOrigin: '20px 20px' }}>
+        {/* Left Eye Socket & eyeball */}
+        <circle cx="12" cy="16" r="5.5" fill="#66bb6a" stroke="#000" strokeWidth="2" />
+        <circle cx="12" cy="16" r="3.5" fill="#fff" />
+        <circle cx="12" cy="16" r="1.5" fill="#000" 
+          style={{ 
+            transformOrigin: '12px 16px', 
+            animation: 'frogBlink 4s infinite ease-in-out' 
+          }} 
+        />
+        
+        {/* Right Eye Socket & eyeball */}
+        <circle cx="28" cy="16" r="5.5" fill="#66bb6a" stroke="#000" strokeWidth="2" />
+        <circle cx="28" cy="16" r="3.5" fill="#fff" />
+        <circle cx="28" cy="16" r="1.5" fill="#000" 
+          style={{ 
+            transformOrigin: '28px 16px', 
+            animation: 'frogBlink 4s infinite ease-in-out' 
+          }} 
+        />
+        
+        {/* Body Head base */}
+        <ellipse cx="20" cy="25" rx="15" ry="10" fill="#66bb6a" stroke="#000" strokeWidth="2.5" />
+        {/* Wide happy smile (opens wider when active!) */}
+        <path d={active ? "M 10 26 Q 20 36 30 26" : "M 12 27 Q 20 32 28 27"} fill="none" stroke="#000" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="9" cy="25" r="2.5" fill="#ff7043" opacity="0.6" />
+        <circle cx="31" cy="25" r="2.5" fill="#ff7043" opacity="0.6" />
+      </g>
+    )
   }
 };
 
@@ -144,6 +277,30 @@ export default function CreateModule() {
 
   return (
     <div className="panel-clay animate-pop-in" style={{ maxWidth: '900px', margin: '0 auto' }}>
+      
+      {/* Sandbox Local keyframe animations */}
+      <style>{`
+        @keyframes earWiggle {
+          0% { transform: rotate(-12deg); }
+          100% { transform: rotate(12deg); }
+        }
+        @keyframes frogBlink {
+          0%, 90%, 100% { transform: scaleY(1); }
+          95% { transform: scaleY(0.1); }
+        }
+        @keyframes squishSquare {
+          0%, 100% { transform: scale(1); }
+          50% { transform: scale(1.06, 0.94); }
+        }
+        @keyframes floatSmall {
+          0%, 100% { transform: translateY(0px) rotate(0deg); }
+          50% { transform: translateY(-3px) rotate(2deg); }
+        }
+        @keyframes swayFlower {
+          0%, 100% { transform: rotate(-4deg); }
+          50% { transform: rotate(4deg); }
+        }
+      `}</style>
       
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
         <h2 style={{ margin: 0, fontSize: '1.6rem', color: '#fff' }}>
@@ -254,7 +411,7 @@ export default function CreateModule() {
                     }}
                   >
                     <svg width="40" height="40" viewBox="0 0 40 40">
-                      {CREATIVE_ITEMS[key].render()}
+                      {CREATIVE_ITEMS[key].render(isPlaying)}
                     </svg>
                     <span style={{
                       position: 'absolute',
@@ -297,13 +454,13 @@ export default function CreateModule() {
             padding: '15px',
             border: '1.5px solid rgba(255,255,255,0.05)'
           }}>
-            <p style={{ margin: '0 0 10px 0', fontSize: '0.95rem', fontWeight: 'bold', color: '#c3b7f2', textAlign: 'center' }}>
+            <p style={{ margin: '0 0 12px 0', fontSize: '0.95rem', fontWeight: 'bold', color: '#c3b7f2', textAlign: 'center' }}>
               CHOOSE ITEMS (MAX 4):
             </p>
             <div style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(4, 1fr)',
-              gap: '10px'
+              gap: '12px'
             }}>
               {Object.keys(CREATIVE_ITEMS).map((key) => (
                 <button
@@ -315,19 +472,22 @@ export default function CreateModule() {
                     background: 'none',
                     border: 'none',
                     cursor: 'pointer',
-                    padding: '8px 4px',
-                    borderRadius: '12px',
+                    padding: '10px 4px',
+                    borderRadius: '16px',
                     backgroundColor: 'rgba(255,255,255,0.04)',
                     border: '1.5px solid rgba(255,255,255,0.08)',
                     display: 'flex',
                     flexDirection: 'column',
                     alignItems: 'center',
-                    gap: '4px',
+                    gap: '6px',
                     opacity: customLoop.length >= 4 ? 0.5 : 1
                   }}
                 >
-                  <span style={{ fontSize: '1.5rem' }}>{CREATIVE_ITEMS[key].icon}</span>
-                  <span style={{ fontSize: '0.75rem', color: '#ccc' }}>{CREATIVE_ITEMS[key].label}</span>
+                  {/* High Quality cartoon SVG inside drawer instead of Emojis */}
+                  <svg width="42" height="42" viewBox="0 0 40 40">
+                    {CREATIVE_ITEMS[key].render(false)}
+                  </svg>
+                  <span style={{ fontSize: '0.75rem', color: '#ccc', fontWeight: 600 }}>{CREATIVE_ITEMS[key].label}</span>
                 </button>
               ))}
             </div>
@@ -388,8 +548,8 @@ export default function CreateModule() {
                         transition: 'all 0.15s ease'
                       }}
                     >
-                      <svg width="32" height="32" viewBox="0 0 32 32">
-                        {CREATIVE_ITEMS[key].render()}
+                      <svg width="32" height="32" viewBox="0 0 40 40">
+                        {CREATIVE_ITEMS[key].render(isActive)}
                       </svg>
                     </div>
                   );
