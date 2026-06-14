@@ -1,0 +1,253 @@
+/* Loop-O-Land Design System & Animations */
+:root {
+  /* HSL Tailored Vibrant Palette */
+  --bg-space: #0c0422;
+  --bg-space-dark: #070216;
+  --panel-bg: rgba(26, 17, 53, 0.65);
+  --panel-border: rgba(255, 255, 255, 0.12);
+  
+  --color-primary: 265, 85%, 65%; /* Soft Violet */
+  --color-secondary: 195, 90%, 55%; /* Aqua Blue */
+  --color-success: 145, 80%, 50%; /* Lime Green */
+  --color-accent: 335, 95%, 60%; /* Bubblegum Pink */
+  --color-warning: 42, 100%, 55%; /* Sunny Yellow */
+  --color-danger: 12, 95%, 55%; /* Warm Coral Red */
+  
+  --font-playful: 'Fredoka', system-ui, -apple-system, sans-serif;
+  
+  --shadow-cartoon: 0 8px 0px rgba(0, 0, 0, 0.3);
+  --shadow-cartoon-active: 0 2px 0px rgba(0, 0, 0, 0.3);
+}
+
+body {
+  font-family: var(--font-playful);
+  background: radial-gradient(circle at 50% 30%, #170d38 0%, var(--bg-space-dark) 80%);
+  color: #f1ecff;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+  user-select: none;
+}
+
+/* Custom Scrollbar for playful UI */
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-space-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--color-primary));
+  border-radius: 10px;
+  border: 3px solid var(--bg-space-dark);
+}
+
+/* 2.5D Playful Button (Digital Toy Aesthetics) */
+.btn-toy {
+  font-family: var(--font-playful);
+  font-weight: 700;
+  font-size: 1.25rem;
+  padding: 12px 24px;
+  border-radius: 20px;
+  border: 3px solid #000;
+  cursor: pointer;
+  transition: all 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: var(--shadow-cartoon);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-toy:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 0px rgba(0, 0, 0, 0.3);
+}
+
+.btn-toy:active {
+  transform: translateY(6px);
+  box-shadow: var(--shadow-cartoon-active);
+}
+
+.btn-primary {
+  background-color: hsl(var(--color-primary));
+  color: #fff;
+}
+.btn-secondary {
+  background-color: hsl(var(--color-secondary));
+  color: #0c0422;
+}
+.btn-success {
+  background-color: hsl(var(--color-success));
+  color: #fff;
+}
+.btn-accent {
+  background-color: hsl(var(--color-accent));
+  color: #fff;
+}
+.btn-warning {
+  background-color: hsl(var(--color-warning));
+  color: #0c0422;
+}
+
+/* Claymorphic & Glassmorphic Soft Panel */
+.panel-clay {
+  background: var(--panel-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 3px solid var(--panel-border);
+  border-radius: 32px;
+  padding: 30px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.05);
+  transition: transform 0.3s ease;
+}
+
+/* Hover scales for active playground items */
+.hover-grow {
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.hover-grow:hover {
+  transform: scale(1.08);
+}
+
+/* Playful Keyframe Animations */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes float-slow {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(-3deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0); opacity: 0; }
+  80% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes growFlower {
+  0% { transform: scale(0) translateY(50px); opacity: 0; }
+  50% { transform: scale(1.2) translateY(-10px) rotate(-10deg); opacity: 0.8; }
+  70% { transform: scale(0.9) translateY(0) rotate(5deg); }
+  100% { transform: scale(1) translateY(0) rotate(0deg); opacity: 1; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { filter: drop-shadow(0 0 5px rgba(130, 90, 255, 0.4)); }
+  50% { filter: drop-shadow(0 0 20px rgba(130, 90, 255, 0.8)); }
+}
+
+@keyframes conveyorMove {
+  0% { background-position-x: 0px; }
+  100% { background-position-x: 60px; }
+}
+
+@keyframes gearRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Class Bindings */
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+.animate-pop-in {
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+.animate-grow-flower {
+  animation: growFlower 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.2) forwards;
+  transform-origin: bottom center;
+}
+
+.glow-active {
+  animation: pulseGlow 2s infinite ease-in-out;
+  border-color: rgba(130, 90, 255, 0.8) !important;
+}
+
+/* Playground Styling */
+.drop-zone {
+  border: 3px dashed rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+  min-width: 80px;
+}
+
+.drop-zone.active {
+  border-color: hsl(var(--color-secondary));
+  background: rgba(0, 200, 255, 0.1);
+  transform: scale(1.05);
+}
+
+.drop-zone.filled {
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Space background floating elements */
+.stars-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  background-color: white;
+  border-radius: 50%;
+  opacity: 0.3;
+}
+
+/* Layout shell wrapper for school computers/tablets */
+.app-container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 24px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 1024px) {
+  .app-container {
+    grid-template-columns: 320px 1fr;
+    align-items: start;
+  }
+}
